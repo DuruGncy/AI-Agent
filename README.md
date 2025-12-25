@@ -152,10 +152,7 @@ Frontend runs at: `http://localhost:5173`
 
 1. **Open Browser**: Navigate to `http://localhost:5173`
 2. **Login**: Use valid credentials from the billing API
-3. **Start Chatting**: Ask questions like:
-   - "What is my bill for January?"
-   - "Show me detailed bill for subscriber 12345"
-   - "Pay my bill for February"
+3. **Start Chatting**
 
 ## Project Structure
 
@@ -176,8 +173,6 @@ chat-ai-project/
 │   ├── src/
 │   │   ├── agent.gateway.ts           # WebSocket gateway
 │   │   └── main.ts                    # Entry point
-│   ├── services/
-│   │   └── llm.service.js             # (Legacy, may be unused)
 │   ├── package.json
 │   └── README.md                      # Gateway docs
 │
