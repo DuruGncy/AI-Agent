@@ -66,14 +66,20 @@ def query_bill(subscriberNo: str, month: str) -> str:
 def query_bill_detailed(subscriberNo: str, month: str, page: int = 1, pageSize: int = 10) -> str:
     """Query detailed bill breakdown for a subscriber including all itemized charges.
     
+    IMPORTANT: This endpoint returns PAGINATED results. Always inform the user:
+    - Which page they are viewing (page number)
+    - How many items per page (pageSize)
+    - That there may be more pages of data available
+    - How to request additional pages if needed
+    
     Args:
         subscriberNo: The subscriber number as a string (e.g., '2', '123')
         month: The billing month in YYYY-MM format (e.g., '2025-11' for November 2025)
-        page: Optional page number for pagination (default: 1)
-        pageSize: Optional page size for pagination (default: 10)
+        page: Page number for pagination (default: 1, starts from 1)
+        pageSize: Number of items per page (default: 10)
     
     Returns:
-        JSON string containing detailed bill breakdown with itemized charges
+        JSON string containing detailed bill breakdown with itemized charges for the requested page
     """
     if not isinstance(month, str) or not re.match(r"^\d{4}-\d{2}$", month.strip()):
         return "[Tool error] month must be a string like 2025-11 (YYYY-MM)"

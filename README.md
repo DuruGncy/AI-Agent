@@ -2,6 +2,8 @@
 
 An intelligent AI-powered billing assistant with real-time chat capabilities. This project consists of three microservices working together to provide conversational AI for billing queries and payments.
 
+[![GitHub Repository](https://img.shields.io/badge/GitHub-DuruGncy%2FAI--Agent-blue?logo=github)](https://github.com/DuruGncy/AI-Agent)
+
 ## Overview
 
 This system enables users to interact with an AI agent through a modern chat interface to:

@@ -18,6 +18,7 @@ function App() {
   const [isLoggingIn, setIsLoggingIn] = useState(false);
 
   const [messages, setMessages] = useState<Message[]>([]);
+  const [isWaitingForResponse, setIsWaitingForResponse] = useState(false);
 
   // Thread ID is generated per session only (not stored anywhere)
   const [threadId] = useState(() => {
@@ -59,11 +60,13 @@ function App() {
     socket.on("agent_response", (data) => {
       console.log("Agent response:", data);
       setMessages((m) => [...m, { text: String(data), sender: "bot" }]);
+      setIsWaitingForResponse(false);
     });
 
     socket.on("error", (err) => {
       console.error("Socket error:", err);
       setMessages((m) => [...m, { text: `Error: ${err}`, sender: "bot" }]);
+      setIsWaitingForResponse(false);
     });
 
     socket.on("connect_error", (err) => {
@@ -89,6 +92,7 @@ function App() {
     setMessages((m) => [...m, { text, sender: "user" }]);
     setInput("");
     inputRef.current?.focus();
+    setIsWaitingForResponse(true);
 
     socketRef.current?.emit("user_message", text);
   };
@@ -216,6 +220,17 @@ function App() {
               </div>
             </div>
           ))}
+          {isWaitingForResponse && (
+            <div className="message bot">
+              <div className="bubble loading">
+                <span className="loading-dots">
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                </span>
+              </div>
+            </div>
+          )}
           <div ref={messagesEndRef} />
         </div>
 
